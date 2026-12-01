@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ben Xu — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDFCF7; --bg2:#F4F1E8; --surface:#FFFFFF; --surface2:#F8F6F0;
+  --ink:#13161A; --ink2:#3D444E; --muted:#6B7280; --line:#E7E2D6; --line2:#DAD4C3;
+  --accent:#0E5E4A; --accent-ink:#0A4636; --accent-soft:#E6F2ED; --gold:#B7791F; --gold-soft:#FEF3C7;
+  --radius:18px; --radius-sm:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E1012; --bg2:#121518; --surface:#171A1E; --surface2:#1C2025;
+    --ink:#EDEBE4; --ink2:#CBD0D6; --muted:#9AA1AA; --line:#262B31; --line2:#32383F;
+    --accent:#3DD6A4; --accent-ink:#A7F3D0; --accent-soft:#122A22; --gold:#EAB308; --gold-soft:#2A2306;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,[role="button"]{min-height:44px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.monogram{width:40px;height:40px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"IBM Plex Serif",serif;font-weight:600;letter-spacing:.02em}
+.nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--ink2);font-size:14px;font-weight:500;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:var(--surface2);text-decoration:none;color:var(--ink)}
+.hero{padding:52px 0 28px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.hero h1{font-family:"IBM Plex Serif",serif;font-size:clamp(48px,9vw,84px);line-height:.95;letter-spacing:-.02em;margin:12px 0 10px;font-weight:600}
+.hero h1 em{font-style:italic;font-weight:500}
+.lede{font-size:clamp(18px,2.4vw,22px);line-height:1.5;color:var(--ink2);max-width:680px;margin:0}
+.lede strong{color:var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start;margin-top:8px}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 6px;font-size:15px}
+.muted{color:var(--muted);font-size:14px;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.accent{background:var(--accent);color:white;border-color:var(--accent)}
+@media(prefers-color-scheme:dark){.btn.accent{color:#06251C}}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{font-size:22px;line-height:1;display:block;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:6px}
+.section{padding:36px 0 8px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.section-head h2{font-family:"IBM Plex Serif",serif;font-size:32px;line-height:1.1;margin:6px 0 0;letter-spacing:-.02em}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.featured{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media(max-width:820px){.featured{grid-template-columns:1fr}}
+.proj{overflow:hidden}
+.proj-top{padding:22px 22px 0}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;padding:6px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--line)}
+.tag.gold{background:var(--gold-soft);color:var(--ink)}
+.proj h3{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
+.proj p{color:var(--ink2);font-size:15.5px}
+.chartbox{margin:18px 22px 22px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.chartbox label{font-size:12px;font-family:"IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.timeline{display:grid;gap:12px}
+.job{display:grid;grid-template-columns:180px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.job{grid-template-columns:1fr;gap:6px}}
+.job-date{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+.job h3{margin:0;font-size:17px}
+.job h4{margin:2px 0 6px;font-size:14px;color:var(--accent);font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.skills{grid-template-columns:1fr}}
+.skill h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;color:var(--muted);margin:0 0 12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:8px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500}
+.readme{background:#0F1411;color:#E6EDE8;border-radius:18px;overflow:hidden;border:1px solid #1E2A24}
+@media(prefers-color-scheme:dark){.readme{border-color:#26332C}}
+.readme-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.readme-head strong{color:white}
+.readme pre{margin:0;padding:18px;overflow:auto;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.65;color:#CDE8D6;white-space:pre-wrap;word-break:break-word;max-height:520px}
+.readme-body{padding:22px 24px 26px;font-size:15.5px;line-height:1.65;color:#D8E4DB}
+.readme-body h2{font-size:24px;margin:0 0 12px;color:#FFFFFF;letter-spacing:-.01em}
+.readme-body h3{font-size:17px;margin:22px 0 8px;color:#FFFFFF}
+.readme-body p{margin:0 0 12px}
+.readme-body ul{margin:0 0 4px 20px;padding:0}
+.readme-body li{margin:5px 0}
+.readme-body a{color:#7EE2B8}
+.readme-body strong{color:#FFFFFF}
+.readme-actions{display:flex;gap:8px;flex-wrap:wrap}
+.readme-actions button{border:1px solid rgba(255,255,255,.2);background:white;color:#0F1411;border-radius:999px;padding:0 16px;font-weight:600;cursor:pointer}
+.readme-actions button.secondary{background:transparent;color:white}
+.notice{font-size:13.5px;color:var(--muted);background:var(--surface2);border:1px dashed var(--line2);border-radius:12px;padding:12px 14px;margin-top:12px}
+.footer{margin:36px 0 48px;padding:24px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.footer a{color:var(--bg);text-decoration:underline}
+.footer h2{font-family:"IBM Plex Serif",serif;font-size:28px;margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-size:14px;font-weight:600;transition:.2s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.divider{height:1px;background:var(--line);margin:8px 0}
+ul.clean{margin:8px 0 0 18px;padding:0;color:var(--ink2);font-size:15px}
+ul.clean li{margin:6px 0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="monogram">BX</div>
+      <div>
+        <div style="font-weight:700;line-height:1">Ben Xu</div>
+        <div style="font-size:12px;color:var(--muted)">Yiming Xu · CMU MISM-BIDA ’27</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Portfolio">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#readme">README</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Data Science · Machine Learning · Pittsburgh / Madison</div>
+        <h1>Ben Xu<br><em>builds models<br>that catch<br>what others miss.</em></h1>
+        <p class="lede">MS in Information Systems Management — <strong>Business Intelligence &amp; Data Analytics at Carnegie Mellon</strong>. BS in Data Science &amp; Economics from UW–Madison (GPA 3.67). I work on <strong>anomaly detection, LLM pipelines, and sequential modeling</strong> — most recently a log anomaly project with a zero-shot pipeline for unlabeled logs, where in supervised validation a first-order Markov model beat a strong XGBoost baseline by <strong>21 points</strong>.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/benxu2003" target="_blank" rel="noopener">↗ GitHub — @benxu2003</a>
+          <a class="btn" href="https://www.linkedin.com/in/yiming-xu-135317273" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="#readme">Get the profile README ↓</a>
+        </div>
+        <p class="muted" style="margin-top:14px">Open to Summer 2027 Data Science / ML internships · F-1 with CPT/OPT · GRE 328 · TOEFL 109</p>
+      </div>
+      <div>
+        <div class="card">
+          <h3>At a glance</h3>
+          <p class="muted" style="margin:0">Three internships across database, vision, and fintech — now focused on applied ML systems that hold up on real, messy logs and time series.</p>
+          <div class="stats">
+            <div class="stat"><b>82.3%</b><span>First-order Markov accuracy on log anomaly detection</span></div>
+            <div class="stat"><b>+21 pp</b><span>Over Bag-of-Templates + XGBoost (61.1%)</span></div>
+            <div class="stat"><b>404k</b><span>Events · 366 templates · 14 days of traces scored</span></div>
+            <div class="stat"><b>3</b><span>Internships — Shanghai, Hikvision, Lianlian</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h3>Currently</h3>
+          <p class="muted" style="margin:0"><strong style="color:var(--ink)">CMU Heinz College</strong> — MISM-BIDA, Sep 2026 – Dec 2027<br>Previously UW–Madison, Sep 2022 – Dec 2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED WORK -->
+  <section class="section" id="work">
+    <div class="section-head">
+      <div><div class="kicker">01 — Featured work</div><h2>Selected projects</h2></div>
+      <a href="https://github.com/benxu2003" target="_blank" rel="noopener" style="font-weight:600;font-size:14px">All repos on GitHub →</a>
+    </div>
+
+    <div class="featured">
+      <article class="card proj" style="padding:0">
+        <div class="proj-top">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:start">
+            <span class="tag">★ Featured · Paper drafts in progress</span>
+            <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">2026</span>
+          </div>
+          <h3 style="margin-top:14px">Zero-Shot Log Anomaly Detection</h3>
+          <p>Raw logs are noisy and unlabeled. This pipeline turns them into structure first, then judges behavior — no anomaly labels needed for the zero-shot track.</p>
+          <ul class="clean">
+            <li><strong>LogMine</strong> templates raw logs → <strong>DeepSeek LLM</strong> groups templates into 3–12 semantic states</li>
+            <li>Per-trace transition graphs scored on <strong>entropy, complexity, density, and dominance</strong></li>
+            <li>Supervised validation: 14 days, 404k events, 15% injected anomalies</li>
+          </ul>
+          <div class="tagrow"><span class="tag">Python</span><span class="tag">LLM Pipeline</span><span class="tag">Markov Models</span><span class="tag">Graph Scoring</span><span class="tag">LogMine</span></div>
+          <div class="actions" style="margin-top:16px">
+            <span class="btn" style="background:var(--gold-soft);cursor:default" aria-label="Code status">Code pending release — available on request</span>
+            <a class="btn" href="#readme">Copy summary for README</a>
+          </div>
+        </div>
+        <div class="chartbox">
+          <label>Supervised track — Accuracy</label>
+          <svg viewBox="0 0 520 150" width="100%" height="150" role="img" aria-label="Bar chart: Markov 82.3 percent vs XGBoost 61.1 percent" style="margin-top:12px;display:block">
+            <text x="0" y="18" font-size="12" fill="currentColor" opacity=".7">First-order Markov</text>
+            <text x="430" y="18" font-size="13" font-weight="700" fill="currentColor">82.3%</text>
+            <rect x="0" y="26" width="520" height="18" rx="6" fill="currentColor" opacity=".08"/>
+            <rect x="0" y="26" width="428" height="18" rx="6" fill="#0E5E4A"/>
+            <text x="0" y="72" font-size="12" fill="currentColor" opacity=".7">Bag-of-Templates + XGBoost</text>
+            <text x="430" y="72" font-size="13" font-weight="700" fill="currentColor">61.1%</text>
+            <rect x="0" y="80" width="520" height="18" rx="6" fill="currentColor" opacity=".08"/>
+            <rect x="0" y="80" width="318" height="18" rx="6" fill="#B7791F"/>
+            <text x="0" y="124" font-size="11" fill="currentColor" opacity=".6">366 templates · 15% injected anomalies · +21.2 pp gap</text>
+          </svg>
+        </div>
+      </article>
+
+      <div style="display:grid;gap:16px">
+        <article class="card">
+          <div style="display:flex;justify-content:space-between"><span class="tag gold">Experimentation</span><span class="muted" style="font-size:12px">GitHub</span></div>
+          <h3 style="font-size:19px;margin-top:12px">MAB Notification Optimizer</h3>
+          <p class="muted" style="color:var(--ink2);font-size:15px">Multi-armed bandit approach to notification timing and selection — balancing exploration vs. exploitation to learn what actually gets a response, not just what gets sent.</p>
+          <div class="tagrow"><span class="tag">Python</span><span class="tag">Multi-Armed Bandits</span><span class="tag">Experiment Design</span></div>
+          <a href="https://github.com/benxu2003" target="_blank" rel="noopener" style="font-weight:600;font-size:14px">Open on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h3>How I like to work</h3>
+          <ul class="clean" style="margin-left:18px">
+            <li>Start with a strong, simple baseline — then beat it honestly</li>
+            <li>Make the pipeline inspectable: templates, states, and graphs you can read</li>
+            <li>Report the gap, the data size, and the failure cases — not just the headline number</li>
+          </ul>
+          <div class="divider"></div>
+          <p class="muted" style="margin:0">Two paper drafts came out of the log anomaly work — one on the zero-shot pipeline itself. Code is being prepared for open source pending a final check with the internship team.</p>
+        </article>
+
+        <article class="card" style="background:var(--accent-soft)">
+          <h3>Looking for Summer 2027</h3>
+          <p class="muted" style="color:var(--ink2);margin:0">Data Science, ML Engineering, and Applied AI internships where sequential data, evaluation, and LLM systems matter. Based in Pittsburgh for CMU, open to NYC / SF / Seattle / remote.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-head"><div><div class="kicker">02 — Experience</div><h2>Where I’ve worked</h2></div></div>
+    <div class="card" style="padding:6px 20px">
+      <div class="job">
+        <div class="job-date">May — Jul 2026<br>Shanghai</div>
+        <div><h3>Database Intern</h3><h4>Shanghai Information2Software</h4><p class="muted" style="color:var(--ink2)">Built the zero-shot log anomaly detection pipeline above — LogMine templating, LLM-based semantic state grouping, and transition-graph scoring. Ran the supervised comparison (Markov vs. XGBoost) on 404k events.</p></div>
+      </div>
+      <div class="job">
+        <div class="job-date">May — Aug 2025</div>
+        <div><h3>Algorithm Intern</h3><h4>Hikvision</h4><p class="muted" style="color:var(--ink2)">Algorithm work including time-series forecasting — modeling temporal patterns and evaluating forecasts against production-relevant baselines.</p></div>
+      </div>
+      <div class="job" style="border-bottom:none">
+        <div class="job-date">May — Aug 2024</div>
+        <div><h3>Algorithm Intern</h3><h4>Lianlian DigiTech</h4><p class="muted" style="color:var(--ink2)">Algorithm internship in fintech — early foundation in applied modeling, data pipelines, and shipping analysis that stakeholders could act on.</p></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <div class="kicker">Education</div>
+        <h3 style="margin-top:10px">Carnegie Mellon University</h3>
+        <p class="muted" style="color:var(--ink2);margin:4px 0">MS, Information Systems Management — Business Intelligence &amp; Data Analytics (MISM-BIDA)<br><span style="color:var(--muted)">Sep 2026 — Dec 2027 · Heinz College, Pittsburgh</span></p>
+        <div class="divider"></div>
+        <h3>University of Wisconsin–Madison</h3>
+        <p class="muted" style="color:var(--ink2);margin:4px 0">B.S. in Data Science and Economics — GPA 3.67<br><span style="color:var(--muted)">Sep 2022 — Dec 2025</span></p>
+      </div>
+      <div class="card">
+        <div class="kicker">Also on record</div>
+        <ul class="clean">
+          <li><strong>GRE 328</strong> · <strong>TOEFL 109</strong></li>
+          <li>Research writing: two paper drafts from the log anomaly project</li>
+          <li>Focus areas: anomaly detection, LLM agents &amp; evaluation, sequential / graph models</li>
+        </ul>
+        <p class="muted" style="margin-top:12px">Full history, coursework, and references are on LinkedIn — this page keeps only what a recruiter needs in 60 seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-head"><div><div class="kicker">03 — Toolkit</div><h2>Skills</h2></div></div>
+    <div class="skills">
+      <div class="card skill"><h3>Languages</h3><div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">R</span></div><p class="muted" style="margin-top:12px">Python is home base — data wrangling, modeling, and pipelines end to end.</p></div>
+      <div class="card skill"><h3>ML / DL</h3><div class="pills"><span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">Scikit-Learn</span><span class="pill">XGBoost</span><span class="pill">LLM Pipelines</span></div><p class="muted" style="margin-top:12px">From Markov chains and gradient boosting to LLM-based grouping and evaluation.</p></div>
+      <div class="card skill"><h3>Data / Tools</h3><div class="pills"><span class="pill">Spark</span><span class="pill">Hive</span><span class="pill">Docker</span><span class="pill">Git / GitHub</span></div><p class="muted" style="margin-top:12px">Comfortable moving from notebook to a reproducible, containerized run.</p></div>
+    </div>
+  </section>
+
+  <!-- README -->
+  <section class="section" id="readme">
+    <div class="section-head">
+      <div><div class="kicker">04 — GitHub</div><h2>GitHub profile README</h2></div>
+      <a href="https://github.com/benxu2003/benxu2003" target="_blank" rel="noopener" style="font-weight:600;font-size:14px">View it live on GitHub →</a>
+    </div>
+    <p class="muted" style="color:var(--ink2);max-width:720px;margin-top:0">This README is live at the top of <a href="https://github.com/benxu2003" target="_blank" rel="noopener">github.com/benxu2003</a> — it’s the first thing a recruiter sees when they land on the profile. Below is exactly how it renders there; the buttons grab the Markdown source if you ever want to tweak it.</p>
+
+    <div class="readme">
+      <div class="readme-head">
+        <div><strong>benxu2003 / benxu2003</strong> <span style="opacity:.7;font-size:13px"> — README.md · Live on GitHub</span></div>
+        <div class="readme-actions">
+          <button id="copyBtn" type="button">Copy README.md</button>
+          <button id="downloadBtn" type="button" class="secondary">Download .md</button>
+        </div>
+      </div>
+      <div class="readme-body">
+        <h2>Hi, I’m Ben Xu 👋</h2>
+        <p><strong>MS in Information Systems Management – BIDA @ Carnegie Mellon (’27)</strong><br>
+        B.S. in Data Science &amp; Economics @ UW–Madison (GPA 3.67)</p>
+        <p>I build ML systems for sequential, messy, real-world data — log anomaly detection, LLM pipelines, and time-series / bandit models.</p>
+        <h3>🔬 Featured: Zero-Shot Log Anomaly Detection</h3>
+        <ul>
+          <li>LogMine templates raw logs → DeepSeek LLM groups templates into 3–12 semantic states</li>
+          <li>Per-trace transition graphs scored on entropy, complexity, density &amp; dominance</li>
+          <li>Supervised track (14 days, 404k events, 366 templates): <strong>First-order Markov 82.3% vs. XGBoost 61.1% (+21 pp)</strong></li>
+          <li>Code: pending release — available on request</li>
+        </ul>
+        <h3>💼 Experience</h3>
+        <ul>
+          <li><strong>Database Intern</strong> — Shanghai Information2Software (May–Jul 2026)</li>
+          <li><strong>Algorithm Intern</strong> — Hikvision (May–Aug 2025) · time-series forecasting</li>
+          <li><strong>Algorithm Intern</strong> — Lianlian DigiTech (May–Aug 2024)</li>
+        </ul>
+        <h3>🛠 Skills</h3>
+        <p>Python · SQL · R · PyTorch · TensorFlow · Scikit-Learn · Spark · Hive · Docker</p>
+        <h3>📫 Reach me</h3>
+        <ul>
+          <li>LinkedIn: <a href="https://www.linkedin.com/in/yiming-xu-135317273" target="_blank" rel="noopener">linkedin.com/in/yiming-xu-135317273</a></li>
+          <li>GitHub: <a href="https://github.com/benxu2003" target="_blank" rel="noopener">github.com/benxu2003</a></li>
+          <li>Open to Summer 2027 Data Science / ML internships</li>
+        </ul>
+      </div>
+      <pre id="readmeText" hidden># Hi, I'm Ben Xu 👋
+
+**MS in Information Systems Management – BIDA @ Carnegie Mellon (’27)**
+B.S. in Data Science &amp; Economics @ UW–Madison (GPA 3.67)
+
+I build ML systems for sequential, messy, real-world data — log anomaly detection, LLM pipelines, and time-series / bandit models.
+
+### 🔬 Featured: Zero-Shot Log Anomaly Detection
+- LogMine templates raw logs → DeepSeek LLM groups templates into 3–12 semantic states
+- Per-trace transition graphs scored on entropy, complexity, density &amp; dominance
+- Supervised track (14 days, 404k events, 366 templates): **First-order Markov 82.3% vs. XGBoost 61.1% (+21 pp)**
+- Code: pending release — available on request
+
+### 💼 Experience
+- **Database Intern** — Shanghai Information2Software (May–Jul 2026)
+- **Algorithm Intern** — Hikvision (May–Aug 2025) · time-series forecasting
+- **Algorithm Intern** — Lianlian DigiTech (May–Aug 2024)
+
+### 🛠 Skills
+Python · SQL · R · PyTorch · TensorFlow · Scikit-Learn · Spark · Hive · Docker
+
+### 📫 Reach me
+- LinkedIn: https://www.linkedin.com/in/yiming-xu-135317273
+- GitHub: https://github.com/benxu2003
+- Open to Summer 2027 Data Science / ML internships</pre>
+    </div>
+
+    <div class="notice">
+      <strong style="color:var(--ink)">Live since Dec 2026:</strong> the README is published in the public <a href="https://github.com/benxu2003/benxu2003" target="_blank" rel="noopener"><code>benxu2003/benxu2003</code></a> repository and renders at the top of the profile. To update it, edit <code>README.md</code> in that repo — or copy the source above, make your changes, and commit.
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <section id="contact" class="footer">
+    <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:20px" class="footer-grid">
+      <div>
+        <h2>Let’s talk about data that doesn’t behave.</h2>
+        <p style="opacity:.85;margin:0;max-width:520px">If you’re hiring for Summer 2027 or you work on anomaly detection, LLM evaluation, or sequential modeling — I’d love to compare notes.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <a href="https://github.com/benxu2003" target="_blank" rel="noopener" style="background:white;color:#111;padding:12px 16px;border-radius:999px;text-decoration:none;font-weight:700;display:inline-flex;min-height:46px;align-items:center">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/yiming-xu-135317273" target="_blank" rel="noopener" style="border:1px solid rgba(255,255,255,.35);color:white;padding:12px 16px;border-radius:999px;text-decoration:none;font-weight:600;display:inline-flex;min-height:46px;align-items:center">LinkedIn ↗</a>
+          <button id="copyEmail" type="button" style="background:transparent;border:1px solid rgba(255,255,255,.35);color:white;padding:0 16px;border-radius:999px;font-weight:600;cursor:pointer">Copy email</button>
+        </div>
+      </div>
+      <div style="opacity:.9;font-size:14px;line-height:1.7">
+        <div><strong>Ben Xu</strong> (Yiming Xu)</div>
+        <div>CMU Heinz College · Pittsburgh, PA</div>
+        <div>2003xym0510@gmail.com</div>
+        <div style="margin-top:12px;opacity:.7">This portfolio is linked from my GitHub profile README, LinkedIn, and resume — all three point here for the full project detail.</div>
+      </div>
+    </div>
+  </section>
+  <p class="muted" style="text-align:center;padding-bottom:28px;font-size:12.5px">Built from Ben’s resume &amp; project record · Dec 2026 · Numbers shown are from the supervised log-anomaly evaluation described above.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+<style>@media(max-width:700px){.footer-grid{grid-template-columns:1fr !important}}
+@media(max-width:640px){.topbar-inner{flex-direction:column;align-items:flex-start;gap:8px}.nav{justify-content:flex-start}.nav a{padding:8px 10px}}</style>
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  function show(msg){ toast.textContent=msg; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show')},2200); }
+  function copyText(text,msg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){show(msg)}).catch(function(){fallback()});
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); show(msg);}catch(e){ show('Select the text and copy manually'); }
+      document.body.removeChild(ta);
+    }
+  }
+  var readme=document.getElementById('readmeText').innerText;
+  document.getElementById('copyBtn').addEventListener('click',function(){ copyText(readme,'README copied — paste it into GitHub'); });
+  document.getElementById('copyEmail').addEventListener('click',function(){ copyText('2003xym0510@gmail.com','Email copied'); });
+  document.getElementById('downloadBtn').addEventListener('click',function(){
+    var blob=new Blob([readme],{type:'text/markdown'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download='README.md'; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); show('README.md downloaded'); },300);
+  });
+  // Smooth anchor offset for sticky header
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href'); if(id.length<2) return;
+      var el=document.querySelector(id); if(!el) return;
+      e.preventDefault();
+      var y=el.getBoundingClientRect().top+window.scrollY-76;
+      window.scrollTo({top:y,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
